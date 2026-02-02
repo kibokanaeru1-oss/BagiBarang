@@ -3,483 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jejak Nusantara - Sejarah Indonesia</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>BagiBarang - Donasi & Barter Barang Layak Pakai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* Gaya Umum & Palet Warna Ciri Khas Indonesia (Merah Putih, Emas) */
-        :root {
-            --primary-color: #A91223; /* Merah Marun */
-            --secondary-color: #D42031; /* Merah Terang */
-            --accent-color: #FFD700; /* Emas */
-            --bg-color: #F8F8F8; /* Abu-abu terang */
-            --text-color: #333333;
-            --light-text-color: #FFFFFF;
-            --card-bg-color: #ffffff;
-            --hr-color: var(--secondary-color);
-        }
-
-        /* Mode Gelap */
-        body.dark-mode {
-            --bg-color: #121212;
-            --text-color: #e0e0e0;
-            --card-bg-color: #1e1e1e;
-            --hr-color: #555;
-            color: var(--text-color);
-        }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.2s; }
+        .card-shadow:hover { transform: translateY(-5px); }
         
-        body.dark-mode .peristiwa {
-            background-color: var(--card-bg-color);
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        
-        body.dark-mode .peristiwa ul li {
-            background-color: #2a2a2a;
-            border-left-color: var(--secondary-color);
-        }
-
-        body.dark-mode .peristiwa ul li:hover {
-            background-color: #3a3a3a;
-        }
-
-        body.dark-mode .container {
-            background-color: var(--card-bg-color);
-        }
-        
-        body.dark-mode hr {
-             background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--hr-color), rgba(0, 0, 0, 0));
-        }
-
-        body {
-            font-family: 'Merriweather', serif;
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            overflow-x: hidden;
-            position: relative;
-            transition: background-color 0.5s ease, color 0.5s ease;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 20px auto;
-            background-color: var(--card-bg-color);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            padding: 20px;
-            transition: background-color 0.5s ease;
-        }
-
-        header {
-            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
-            color: var(--light-text-color);
-            padding: 3rem 0;
-            text-align: center;
-            margin-bottom: 20px;
-            border-radius: 12px 12px 0 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            position: relative;
-        }
-        
-        .theme-toggle-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 10px 15px;
-            background-color: rgba(255, 255, 255, 0.2);
-            color: var(--light-text-color);
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-        }
-        
-        .theme-toggle-btn:hover {
-            background-color: rgba(255, 255, 255, 0.4);
-        }
-
-        header h1 {
-            margin: 0;
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        header p {
-            font-size: 1.2rem;
-            margin-top: 5px;
-            font-style: italic;
-            font-weight: 300;
-        }
-
-        nav {
-            background: var(--secondary-color);
-            padding: 1rem 0;
-            text-align: center;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav a {
-            color: var(--light-text-color);
-            text-decoration: none;
-            padding: 10px 20px;
-            margin: 0 5px;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            border: 2px solid transparent;
-        }
-
-        nav a:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-2px);
-            border-color: var(--accent-color);
-        }
-
-        .main-content {
-            padding: 20px 0;
-        }
-
-        .peristiwa {
-            display: flex;
-            gap: 30px;
-            align-items: center; 
-            margin-bottom: 50px;
-            padding: 30px;
-            background-color: var(--card-bg-color);
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            transition: background-color 0.5s ease;
-        }
-
-        .peristiwa:last-child {
-            margin-bottom: 0;
-        }
-
-        .peristiwa:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .peristiwa h2 {
-            color: var(--primary-color);
-            margin-top: 0;
-            font-size: 2rem;
-            font-family: 'Playfair Display', serif;
-            border-bottom: 3px solid var(--accent-color);
-            padding-bottom: 10px;
-        }
-
-        .peristiwa-details {
-            flex-grow: 1;
-        }
-
-        .peristiwa-image {
-            width: 350px;
-            height: 250px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 3px solid var(--accent-color);
-        }
-
-        .peristiwa ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 15px;
-        }
-
-        .peristiwa ul li {
-            background: #fdfdfd;
-            margin-bottom: 10px;
-            padding: 12px 15px;
-            border-left: 5px solid var(--secondary-color);
-            border-radius: 6px;
-            transition: background-color 0.3s ease;
-        }
-        
-        body.dark-mode .peristiwa ul li {
-            background-color: #2a2a2a;
-            color: var(--text-color);
-        }
-
-        .peristiwa ul li:hover {
-            background-color: #eee;
-        }
-
-        .peristiwa strong {
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        hr {
-            border: 0;
-            height: 1px;
-            background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--hr-color), rgba(0, 0, 0, 0));
-            margin: 40px 0;
-            transition: background-image 0.5s ease;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background-color: var(--primary-color);
-            color: var(--light-text-color);
-            border-radius: 0 0 12px 12px;
-            margin-top: 20px;
-        }
-
-        /* Animasi Fade In */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
-        }
-
-        .fade-in.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Animasi Latar Belakang (JavaScript) */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle, rgba(212, 32, 49, 0.1) 0%, rgba(212, 32, 49, 0) 70%);
-        }
-        
-        body.dark-mode .background-animation {
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, rgba(255, 215, 0, 0) 70%);
-        }
-
-        .background-animation::before,
-        .background-animation::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 215, 0, 0.2);
-            animation: move-bg 15s infinite ease-in-out;
-        }
-        
-        body.dark-mode .background-animation::before,
-        body.dark-mode .background-animation::after {
-            background: rgba(255, 215, 0, 0.1);
-        }
-
-        .background-animation::before {
-            width: 250px;
-            height: 250px;
-            top: 10%;
-            left: 15%;
-            animation-delay: 2s;
-        }
-
-        .background-animation::after {
-            width: 150px;
-            height: 150px;
-            bottom: 5%;
-            right: 10%;
-            animation-delay: 5s;
-        }
-
-        @keyframes move-bg {
-            0% { transform: scale(1) translate(0, 0); }
-            50% { transform: scale(1.2) translate(50px, -50px); }
-            100% { transform: scale(1) translate(0, 0); }
-        }
-
-        /* Animasi untuk Judul Header */
-        .animate-text {
-            opacity: 0;
-            transform: translateY(-20px);
-            animation: slideIn 1s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        @keyframes slideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsif untuk Mobile */
-        @media (max-width: 768px) {
-            .theme-toggle-btn {
-                top: 10px;
-                right: 10px;
-            }
-            header h1 {
-                font-size: 2rem;
-            }
-            header p {
-                font-size: 1rem;
-            }
-            nav a {
-                padding: 8px 12px;
-                font-size: 0.9rem;
-            }
-            .peristiwa {
-                flex-direction: column;
-                text-align: center;
-                gap: 20px;
-                padding: 20px;
-            }
-            .peristiwa:nth-child(even) {
-                flex-direction: column;
-            }
-            .peristiwa-image {
-                width: 100%;
-                height: auto;
-                max-width: 400px;
-            }
-            .peristiwa-details {
-                text-align: left;
-            }
-            .peristiwa ul {
-                text-align: left;
-            }
-            h2 {
-                font-size: 1.5rem;
-            }
+        .animate-spin-custom {
+            animation: spin 1s linear infinite;
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-50 text-gray-800">
 
-    <div class="background-animation"></div>
-
-    <header>
-        <div class="container">
-            <button id="theme-toggle-btn" class="theme-toggle-btn">Mode Gelap</button>
-            <h1 class="animate-text">Jejak Nusantara</h1>
-            <p>Mengungkap Kisah Perjalanan Bangsa</p>
+    <header class="bg-white sticky top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-600 tracking-tight cursor-pointer" onclick="filterBarang('Semua')">Bagi<span class="text-blue-600">Barang</span></h1>
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <a href="#" onclick="filterBarang('Semua')" class="hover:text-green-600">Jelajah</a>
+                <a href="#" onclick="filterBarang('Donasi')" class="hover:text-green-600">Donasi</a>
+                <a href="#" onclick="filterBarang('Barter')" class="hover:text-green-600">Barter</a>
+            </nav>
+            <button onclick="bukaFormIklan()" class="bg-green-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-green-700 transition">
+                + Pasang Iklan
+            </button>
         </div>
     </header>
 
-    <nav>
-        <div class="container">
-            <a href="#proklamasi">Proklamasi</a>
-            <a href="#renville">Renville</a>
-            <a href="#rengasdengklok">Rengasdengklok</a>
+    <section class="bg-green-50 py-8">
+        <div class="container mx-auto px-4">
+            <div class="bg-white p-4 rounded-xl shadow-sm flex flex-wrap gap-4 items-center">
+                
+                <div class="flex-1 min-w-[250px] relative">
+                    <i class="fa fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                    <input type="text" id="search-input" onkeyup="cariBarang()" placeholder="Cari kulkas, baju, atau buku..." class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div class="flex flex-col flex-1 min-w-[250px]">
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <i class="fa fa-location-dot absolute left-4 top-3.5 text-red-500"></i>
+                            <input type="text" id="location-input" placeholder="Ketik lokasi Anda..." 
+                                   class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-green-500 text-sm">
+                        </div>
+                        
+                        <button onclick="getLocation()" id="gps-button" class="px-4 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition border border-green-200 flex items-center justify-center min-w-[44px]" title="Gunakan GPS">
+                            <i id="gps-icon" class="fa fa-crosshairs"></i>
+                        </button>
+                    </div>
+                    <p id="location-display" class="text-[10px] text-gray-500 mt-1 ml-1"></p>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="filterBarang('Donasi')" class="px-6 py-3 bg-white border border-gray-200 rounded-lg font-medium hover:bg-green-50 hover:border-green-500 transition">Donasi</button>
+                    <button onclick="filterBarang('Barter')" class="px-6 py-3 bg-white border border-gray-200 rounded-lg font-medium hover:bg-orange-50 hover:border-orange-500 transition">Barter</button>
+                </div>
+            </div>
         </div>
-    </nav>
+    </section>
 
-    <main class="container main-content">
-        <section id="proklamasi" class="peristiwa fade-in">
-            <img src="https://via.placeholder.com/600x400.png?text=Proklamasi+Kemerdekaan" alt="Ilustrasi Proklamasi Kemerdekaan" class="peristiwa-image">
-            <div class="peristiwa-details">
-                <h2>Proklamasi Kemerdekaan Indonesia</h2>
-                <p>Proklamasi Kemerdekaan Indonesia adalah puncak perjuangan bangsa Indonesia melawan penjajahan. Peristiwa ini terjadi setelah Jepang menyerah kepada Sekutu dalam Perang Dunia II. Meskipun ada perdebatan antara golongan tua dan muda, akhirnya Soekarno membacakan teks proklamasi yang disusun bersama para tokoh bangsa.</p>
-                <ul>
-                    <li><strong>Waktu:</strong> 17 Agustus 1945</li>
-                    <li><strong>Tempat:</strong> Jalan Pegangsaan Timur 56, Jakarta</li>
-                    <li><strong>Tokoh:</strong> Soekarno, Moh. Hatta, dan para tokoh bangsa</li>
-                </ul>
+    <main class="container mx-auto px-4 py-10">
+        <h2 id="section-title" class="text-xl font-bold mb-6 italic text-gray-700">Barang Terbaru di Dekat Anda</h2>
+        
+        <div id="barang-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="bg-white rounded-2xl overflow-hidden card-shadow item-card" data-type="Donasi">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400" alt="Sepatu" class="w-full h-48 object-cover">
+                    <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full uppercase font-bold">Donasi</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1">Sepatu Lari Ukuran 42</h3>
+                    <p class="text-sm text-gray-500 mb-3"><i class="fa fa-map-marker-alt"></i> Kebayoran Baru, Jaksel</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-bold">Gratis</span>
+                        <button onclick="lihatDetail('Sepatu Lari Ukuran 42')" class="text-sm border border-green-600 text-green-600 px-3 py-1 rounded hover:bg-green-600 hover:text-white transition">Lihat Detail</button>
+                    </div>
+                </div>
             </div>
-        </section>
 
-        <hr>
-
-        <section id="renville" class="peristiwa fade-in">
-            <img src="https://via.placeholder.com/600x400.png?text=Perjanjian+Renville" alt="Ilustrasi Perjanjian Renville" class="peristiwa-image">
-            <div class="peristiwa-details">
-                <h2>Perjanjian Renville</h2>
-                <p>Perjanjian Renville adalah upaya diplomatik untuk menyelesaikan konflik antara Indonesia dan Belanda setelah Agresi Militer Belanda I. Sayangnya, perjanjian ini sangat merugikan Indonesia karena wilayahnya semakin sempit. Meskipun demikian, perjanjian ini memperlihatkan keteguhan Indonesia dalam mempertahankan kemerdekaannya.</p>
-                <ul>
-                    <li><strong>Waktu:</strong> 8 Desember 1947 - 17 Januari 1948</li>
-                    <li><strong>Tempat:</strong> Kapal perang USS Renville</li>
-                    <li><strong>Pihak Terlibat:</strong> Indonesia dan Belanda</li>
-                </ul>
+            <div class="bg-white rounded-2xl overflow-hidden card-shadow item-card" data-type="Barter">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=400" alt="iPad" class="w-full h-48 object-cover">
+                    <span class="absolute top-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full uppercase font-bold">Barter</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1">iPad Air 2 (Layar Retak)</h3>
+                    <p class="text-sm text-gray-500 mb-3"><i class="fa fa-map-marker-alt"></i> Dago, Bandung</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-orange-600 font-bold text-xs uppercase">Tukar dgn Kipas Angin</span>
+                        <button onclick="tawarkanBarter('iPad Air 2 (Layar Retak)')" class="text-sm border border-orange-500 text-orange-500 px-3 py-1 rounded hover:bg-orange-500 hover:text-white transition">Tawarkan</button>
+                    </div>
+                </div>
             </div>
-        </section>
 
-        <hr>
-
-        <section id="rengasdengklok" class="peristiwa fade-in">
-            <img src="https://via.placeholder.com/600x400.png?text=Peristiwa+Rengasdengklok" alt="Ilustrasi Peristiwa Rengasdengklok" class="peristiwa-image">
-            <div class="peristiwa-details">
-                <h2>Peristiwa Penculikan Soekarno-Hatta</h2>
-                <p>Peristiwa Rengasdengklok merupakan momen penting sebelum proklamasi. Golongan muda menculik Soekarno dan Hatta ke Rengasdengklok untuk mendesak mereka segera memproklamasikan kemerdekaan, terlepas dari pengaruh Jepang. Peristiwa ini menunjukkan semangat keberanian dan inisiatif para pemuda.</p>
-                <ul>
-                    <li><strong>Waktu:</strong> 16 Agustus 1945</li>
-                    <li><strong>Tempat:</strong> Rengasdengklok, Karawang</li>
-                    <li><strong>Tokoh:</strong> Golongan muda (Wikana, Chaerul Saleh) dan golongan tua (Soekarno, Hatta)</li>
-                </ul>
-            </div>
-        </section>
+        </div>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Jejak Nusantara. Semua Hak Dilindungi.</p>
+    <footer class="bg-white border-t border-gray-100 py-10">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">© 2026 BagiBarang. Mari kurangi limbah dengan berbagi.</p>
         </div>
     </footer>
 
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Animasi "Fade In" saat elemen masuk ke viewport
-            const sections = document.querySelectorAll('.fade-in');
-
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.2
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
+        // --- FUNGSI GPS ---
+        function getLocation() {
+            const locationStatus = document.getElementById('location-display');
+            const gpsIcon = document.getElementById('gps-icon');
+            const gpsButton = document.getElementById('gps-button');
             
-            // Fungsionalitas Mode Gelap
-            const themeToggleButton = document.getElementById('theme-toggle-btn');
-            const body = document.body;
+            gpsIcon.classList.remove('fa-crosshairs');
+            gpsIcon.classList.add('fa-circle-notch', 'animate-spin-custom');
+            gpsButton.disabled = true;
+            locationStatus.innerText = "⏳ Sedang mengakses GPS...";
 
-            // Memeriksa preferensi pengguna dari local storage
-            const currentTheme = localStorage.getItem('theme');
-            if (currentTheme === 'dark') {
-                body.classList.add('dark-mode');
-                themeToggleButton.textContent = 'Mode Terang';
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        stopLoading();
+                        locationStatus.innerHTML = `<span class="text-green-600 font-bold">📍 Lokasi aktif:</span> ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                    },
+                    () => {
+                        stopLoading();
+                        alert("Gagal mengambil lokasi. Mohon izinkan akses GPS.");
+                        locationStatus.innerText = "Akses GPS ditolak";
+                    },
+                    { timeout: 10000 }
+                );
+            } else {
+                stopLoading();
+                alert("Browser tidak mendukung GPS.");
             }
 
-            themeToggleButton.addEventListener('click', () => {
-                body.classList.toggle('dark-mode');
-                
-                // Menyimpan preferensi pengguna
-                if (body.classList.contains('dark-mode')) {
-                    localStorage.setItem('theme', 'dark');
-                    themeToggleButton.textContent = 'Mode Terang';
+            function stopLoading() {
+                gpsIcon.classList.remove('fa-circle-notch', 'animate-spin-custom');
+                gpsIcon.classList.add('fa-crosshairs');
+                gpsButton.disabled = false;
+            }
+        }
+
+        // --- FUNGSI FILTER BARANG ---
+        function filterBarang(tipe) {
+            const cards = document.querySelectorAll('.item-card');
+            const title = document.getElementById('section-title');
+            
+            title.innerText = tipe === 'Semua' ? "Barang Terbaru di Dekat Anda" : `Menampilkan: ${tipe}`;
+
+            cards.forEach(card => {
+                if (tipe === 'Semua' || card.getAttribute('data-type') === tipe) {
+                    card.style.display = 'block';
                 } else {
-                    localStorage.setItem('theme', 'light');
-                    themeToggleButton.textContent = 'Mode Gelap';
+                    card.style.display = 'none';
                 }
             });
-        });
+        }
+
+        // --- FUNGSI PASANG IKLAN ---
+        function bukaFormIklan() {
+            const konfirmasi = confirm("Ingin mendonasikan atau menukar barang Anda?");
+            if (konfirmasi) {
+                const namaBarang = prompt("Sebutkan nama barang Anda:");
+                if (namaBarang) {
+                    alert(`Barang "${namaBarang}" berhasil didaftarkan! Tunggu konfirmasi admin.`);
+                }
+            }
+        }
+
+        // --- FUNGSI LIHAT DETAIL (BARU) ---
+        function lihatDetail(namaBarang) {
+            alert(`Melihat detail: ${namaBarang}\n\nDeskripsi: Barang masih dalam kondisi sangat baik dan siap digunakan.`);
+        }
+
+        // --- FUNGSI TAWARKAN BARTER (BARU) ---
+        function tawarkanBarter(namaBarang) {
+            const penawaran = prompt(`Anda ingin menukar "${namaBarang}" dengan apa?`);
+            if (penawaran) {
+                alert(`Penawaran Anda untuk "${namaBarang}" dengan barter "${penawaran}" telah dikirim!`);
+            }
+        }
+
+        // --- FUNGSI PENCARIAN TEKS ---
+        function cariBarang() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.item-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        function initAutocomplete() {
+            const input = document.getElementById('location-input');
+            const autocomplete = new google.maps.places.Autocomplete(input);
+            
+            autocomplete.addListener('place_changed', function() {
+                const place = autocomplete.getPlace();
+                document.getElementById('location-display').innerText = "📍 Terpilih: " + place.formatted_address;
+            });
+        }
+
+        window.onload = function() {
+            if (typeof google !== 'undefined') {
+                initAutocomplete();
+            }
+        };
     </script>
 </body>
 </html>
